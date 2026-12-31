@@ -51,6 +51,7 @@ import kotlinx.coroutines.launch
 import suwayomi.desktop.core.DesktopPreferences
 import suwayomi.desktop.core.SuwayomiEngine
 import suwayomi.desktop.core.stringsFor
+import suwayomi.desktop.core.tr
 import suwayomi.tachidesk.manga.model.dataclass.ExtensionDataClass
 import suwayomi.tachidesk.manga.model.dataclass.SourceDataClass
 
@@ -230,7 +231,7 @@ private fun ExtensionsTabContent(
                 OutlinedTextField(
                     value = search,
                     onValueChange = { search = it },
-                    placeholder = { Text("Cari extension / bahasa (id, en)...") },
+                    placeholder = { Text(tr("Search extension / language (en, id)...", "Cari extension / bahasa (id, en)...")) },
                     leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
                     singleLine = true,
                     modifier = Modifier.width(280.dp),
@@ -258,7 +259,7 @@ private fun ExtensionsTabContent(
                         TextButton(
                             onClick = { runCatching { Desktop.getDesktop().browse(URI("https://wotaku.wiki/")) } },
                         ) {
-                            Text("Cari Repo (Wotaku.wiki)")
+                            Text(tr("Find Repos (Wotaku.wiki)", "Cari Repo (Wotaku.wiki)"))
                         }
                         TextButton(
                             onClick = { runCatching { Desktop.getDesktop().browse(URI("https://mihon.app/docs/faq/")) } },
@@ -295,7 +296,7 @@ private fun ExtensionsTabContent(
                     ) {
                         Icon(Icons.Filled.Add, contentDescription = null)
                         Spacer(Modifier.width(4.dp))
-                        Text("Tambah Repo")
+                        Text(tr("Add Repo", "Tambah Repo"))
                     }
                 }
                 if (repos.isNotEmpty()) {

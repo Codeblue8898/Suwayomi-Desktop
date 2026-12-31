@@ -71,17 +71,21 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import suwayomi.desktop.core.SuwayomiEngine
+import suwayomi.desktop.core.tr
 import suwayomi.tachidesk.manga.model.dataclass.CategoryDataClass
 import suwayomi.tachidesk.manga.model.dataclass.ChapterDataClass
 import suwayomi.tachidesk.manga.model.dataclass.MangaDataClass
 import suwayomi.tachidesk.manga.model.dataclass.MangaTrackerDataClass
 import suwayomi.tachidesk.manga.model.dataclass.TrackSearchDataClass
 
-private enum class ChapterFilter(val label: String) {
-    ALL("Semua"),
-    UNREAD("Unread"),
-    DOWNLOADED("Downloaded"),
-    BOOKMARKED("Bookmarked"),
+private enum class ChapterFilter(val en: String, val id: String) {
+    ALL("All", "Semua"),
+    UNREAD("Unread", "Belum Dibaca"),
+    DOWNLOADED("Downloaded", "Diunduh"),
+    BOOKMARKED("Bookmarked", "Bookmark"),
+    ;
+
+    fun localized(): String = tr(en, id)
 }
 
 private suspend fun computeCoverAccentColor(mangaId: Int): Color? =
@@ -331,7 +335,7 @@ fun MangaDetailScreen(
                         ) {
                             Icon(Icons.Filled.Bookmark, contentDescription = null)
                             Spacer(Modifier.width(6.dp))
-                            Text("Di Library")
+                            Text(tr("In Library", "Di Library"))
                         }
                         OutlinedButton(
                             onClick = {
@@ -344,7 +348,7 @@ fun MangaDetailScreen(
                         ) {
                             Icon(Icons.Filled.Category, contentDescription = null)
                             Spacer(Modifier.width(6.dp))
-                            Text("Kategori")
+                            Text(tr("Categories", "Kategori"))
                         }
                     } else {
                         Button(
@@ -357,7 +361,7 @@ fun MangaDetailScreen(
                         ) {
                             Icon(Icons.Filled.BookmarkBorder, contentDescription = null)
                             Spacer(Modifier.width(6.dp))
-                            Text("Tambah ke Library")
+                            Text(tr("Add to Library", "Tambah ke Library"))
                         }
                     }
 
@@ -368,7 +372,7 @@ fun MangaDetailScreen(
                                 onOpenChapter(currentManga, chapters, nextUnreadIdx)
                             },
                         ) {
-                            Text("Lanjut Baca")
+                            Text(tr("Resume Reading", "Lanjut Baca"))
                         }
                     }
 
@@ -398,7 +402,7 @@ fun MangaDetailScreen(
                     FilterChip(
                         selected = chapterFilter == cf,
                         onClick = { chapterFilter = cf },
-                        label = { Text(cf.label) },
+                        label = { Text(cf.localized()) },
                     )
                 }
                 FilterChip(
@@ -411,7 +415,7 @@ fun MangaDetailScreen(
                             modifier = Modifier.size(16.dp),
                         )
                     },
-                    label = { Text(if (sortNewestFirst) "Terbaru" else "Terlama") },
+                    label = { Text(if (sortNewestFirst) tr("Newest", "Terbaru") else tr("Oldest", "Terlama")) },
                 )
             }
 
@@ -450,7 +454,7 @@ fun MangaDetailScreen(
                     FilterChip(
                         selected = selectedScanlator == null,
                         onClick = { selectedScanlator = null },
-                        label = { Text("Semua (${chapters.size})") },
+                        label = { Text("${tr("All", "Semua")} (${chapters.size})") },
                     )
                 }
                 items(scanlatorCounts, key = { it.key }) { (scanlator, count) ->

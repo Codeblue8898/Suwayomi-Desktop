@@ -40,6 +40,7 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import suwayomi.desktop.core.SuwayomiEngine
+import suwayomi.desktop.core.tr
 import suwayomi.tachidesk.manga.impl.download.model.OldDownloadStatus
 import suwayomi.tachidesk.manga.impl.download.model.Status
 
@@ -66,9 +67,9 @@ fun DownloadQueueScreen() {
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
             Column {
-                Text("Download Queue (${queue.size})", style = MaterialTheme.typography.headlineMedium)
+                Text("${tr("Download Queue", "Antrean Download", "ダウンロードキュー", "Cola de descargas", "Fila de downloads", "다운로드 대기열", "下载队列")} (${queue.size})", style = MaterialTheme.typography.headlineMedium)
                 Text(
-                    text = if (isRunning) "Status: Mengunduh..." else "Status: Dijeda / Idle",
+                    text = if (isRunning) tr("Status: Downloading...", "Status: Mengunduh...") else tr("Status: Paused / Idle", "Status: Dijeda / Idle"),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -78,7 +79,7 @@ fun DownloadQueueScreen() {
                     OutlinedButton(onClick = { scope.launch { SuwayomiEngine.stopDownloads() } }) {
                         Icon(Icons.Filled.Pause, contentDescription = null)
                         Spacer(Modifier.width(4.dp))
-                        Text("Pause")
+                        Text(tr("Pause", "Jeda", "一時停止", "Pausar", "Pausar", "일시정지", "暂停"))
                     }
                 } else {
                     Button(
@@ -87,7 +88,7 @@ fun DownloadQueueScreen() {
                     ) {
                         Icon(Icons.Filled.PlayArrow, contentDescription = null)
                         Spacer(Modifier.width(4.dp))
-                        Text("Mulai")
+                        Text(tr("Start", "Mulai", "開始", "Iniciar", "Iniciar", "시작", "开始"))
                     }
                 }
                 OutlinedButton(
@@ -96,7 +97,7 @@ fun DownloadQueueScreen() {
                 ) {
                     Icon(Icons.Filled.ClearAll, contentDescription = null)
                     Spacer(Modifier.width(4.dp))
-                    Text("Bersihkan")
+                    Text(tr("Clear", "Bersihkan", "クリア", "Limpiar", "Limpar", "지우기", "清空"))
                 }
             }
         }
@@ -106,7 +107,7 @@ fun DownloadQueueScreen() {
         if (queue.isEmpty()) {
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 Text(
-                    text = "Antrean download kosong. Klik ikon Download di daftar chapter untuk mengunduh chapter.",
+                    text = tr("Download queue is empty. Click the Download icon on any chapter to enqueue it.", "Antrean download kosong. Klik ikon Download di daftar chapter untuk mengunduh chapter."),
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }

@@ -82,6 +82,7 @@ import suwayomi.desktop.core.ReaderBackground
 import suwayomi.desktop.core.ReaderMode
 import suwayomi.desktop.core.ReaderPreloadMode
 import suwayomi.desktop.core.SuwayomiEngine
+import suwayomi.desktop.core.tr
 
 private fun detectImageExtension(bytes: ByteArray): String =
     when {
@@ -504,7 +505,7 @@ fun ReaderScreen(
                                         onClick = {
                                             DesktopPreferences.updateReaderSeamlessWebtoon(!DesktopPreferences.readerSeamlessWebtoon)
                                         },
-                                        label = { Text("Tanpa Celah") },
+                                        label = { Text(tr("Gapless", "Tanpa Celah")) },
                                     )
                                     IconButton(onClick = { autoScrollEnabled = !autoScrollEnabled }) {
                                         Icon(
@@ -555,7 +556,7 @@ fun ReaderScreen(
                                     FilterChip(
                                         selected = doublePageShift,
                                         onClick = { DesktopPreferences.updateReaderDoublePageShift(!doublePageShift) },
-                                        label = { Text("Geser +1") },
+                                        label = { Text(tr("Shift +1", "Geser +1")) },
                                     )
                                 }
                                 IconButton(

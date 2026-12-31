@@ -47,6 +47,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
 import suwayomi.desktop.core.SuwayomiEngine
+import suwayomi.desktop.core.tr
 import suwayomi.tachidesk.manga.model.dataclass.ChapterDataClass
 import suwayomi.tachidesk.manga.model.dataclass.MangaChapterDataClass
 import suwayomi.tachidesk.manga.model.dataclass.MangaDataClass
@@ -79,8 +80,8 @@ private data class DaySection(
 private fun formatDayTabLabel(day: LocalDate): String {
     val today = LocalDate.now()
     return when (day) {
-        today -> "Hari Ini"
-        today.minusDays(1) -> "Kemarin"
+        today -> tr("Today", "Hari Ini", "今日", "Hoy", "Hoje", "오늘", "今天")
+        today.minusDays(1) -> tr("Yesterday", "Kemarin", "昨日", "Ayer", "Ontem", "어제", "昨天")
         else -> day.format(dayTabFormatter)
     }
 }
@@ -88,8 +89,8 @@ private fun formatDayTabLabel(day: LocalDate): String {
 private fun formatDayFullLabel(day: LocalDate): String {
     val today = LocalDate.now()
     return when (day) {
-        today -> "Hari Ini (${day.format(dayFullFormatter)})"
-        today.minusDays(1) -> "Kemarin (${day.format(dayFullFormatter)})"
+        today -> "${tr("Today", "Hari Ini", "今日", "Hoy", "Hoje", "오늘", "今天")} (${day.format(dayFullFormatter)})"
+        today.minusDays(1) -> "${tr("Yesterday", "Kemarin", "昨日", "Ayer", "Ontem", "어제", "昨天")} (${day.format(dayFullFormatter)})"
         else -> day.format(dayFullFormatter)
     }
 }
@@ -168,9 +169,9 @@ fun UpdatesScreen(
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
             Column {
-                Text("Updates (${updates.size})", style = MaterialTheme.typography.headlineMedium)
+                Text("${tr("Updates", "Updates", "更新", "Actualizaciones", "Atualizações", "업데이트", "更新")} (${updates.size})", style = MaterialTheme.typography.headlineMedium)
                 Text(
-                    text = "Pilih tab hari di bawah • Manga yang sama diringkas dalam dropdown",
+                    text = tr("Select a day tab below • Chapters from the same manga are grouped in a dropdown", "Pilih tab hari di bawah • Manga yang sama diringkas dalam dropdown"),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -200,7 +201,7 @@ fun UpdatesScreen(
                     FilterChip(
                         selected = showAllDays,
                         onClick = { showAllDays = true },
-                        label = { Text("Semua (${updates.size})") },
+                        label = { Text("${tr("All", "Semua", "すべて", "Todo", "Tudo", "전체", "全部")} (${updates.size})") },
                     )
                 }
             }
@@ -218,7 +219,7 @@ fun UpdatesScreen(
             visibleSections.isEmpty() -> {
                 Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                     Text(
-                        text = "Belum ada update chapter terbaru di Library.",
+                        text = tr("No recent chapter updates in Library yet.", "Belum ada update chapter terbaru di Library."),
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }

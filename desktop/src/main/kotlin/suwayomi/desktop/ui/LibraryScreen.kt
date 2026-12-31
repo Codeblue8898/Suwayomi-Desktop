@@ -74,18 +74,22 @@ import suwayomi.desktop.core.LibrarySortMode
 import suwayomi.desktop.core.LibraryUpdateReport
 import suwayomi.desktop.core.SuwayomiEngine
 import suwayomi.desktop.core.stringsFor
+import suwayomi.desktop.core.tr
 import suwayomi.tachidesk.manga.impl.update.JobStatus
 import suwayomi.tachidesk.manga.impl.update.UpdateUpdates
 import suwayomi.tachidesk.manga.model.dataclass.CategoryDataClass
 import suwayomi.tachidesk.manga.model.dataclass.MangaDataClass
 
-private enum class LibraryFilter(val label: String) {
-    ALL("Semua"),
-    UNREAD("Unread"),
-    DOWNLOADED("Downloaded"),
-    ONGOING("Ongoing"),
-    COMPLETED("Completed"),
-    STARTED("Started"),
+private enum class LibraryFilter(val en: String, val id: String) {
+    ALL("All", "Semua"),
+    UNREAD("Unread", "Belum Dibaca"),
+    DOWNLOADED("Downloaded", "Diunduh"),
+    ONGOING("Ongoing", "Ongoing"),
+    COMPLETED("Completed", "Tamat"),
+    STARTED("Started", "Mulai Dibaca"),
+    ;
+
+    fun localized(): String = tr(en, id)
 }
 
 object LibraryUpdateUiState {
@@ -243,7 +247,7 @@ fun LibraryScreen(
             val doneErr = activeUpdate.mangaUpdates.count { it.status == JobStatus.FAILED }
             Column(modifier = Modifier.fillMaxWidth()) {
                 Text(
-                    text = "Memperbarui Library: $finished / $total manga  •  Selesai: $doneOk  •  Error: $doneErr",
+                    text = tr("Updating Library: $finished / $total manga  •  Done: $doneOk  •  Error: $doneErr", "Memperbarui Library: $finished / $total manga  •  Selesai: $doneOk  •  Error: $doneErr"),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.primary,
                 )
@@ -275,7 +279,7 @@ fun LibraryScreen(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "Update Library Selesai",
+                            text = tr("Library Update Completed", "Update Library Selesai"),
                             style = MaterialTheme.typography.titleSmall,
                             color =
                                 if (rep.failed.isNotEmpty()) {
@@ -285,7 +289,7 @@ fun LibraryScreen(
                                 },
                         )
                         Text(
-                            text = "Berhasil: ${rep.completed.size} manga  •  Error: ${rep.failed.size} manga",
+                            text = tr("Success: ${rep.completed.size} manga  •  Errors: ${rep.failed.size} manga", "Berhasil: ${rep.completed.size} manga  •  Error: ${rep.failed.size} manga"),
                             style = MaterialTheme.typography.bodySmall,
                             color =
                                 if (rep.failed.isNotEmpty()) {
@@ -303,7 +307,7 @@ fun LibraryScreen(
                                     showUpdateReportDialog = true
                                 },
                             ) {
-                                Text("Buka Log Error (${rep.failed.size})")
+                                Text(tr("Open Error Log (${rep.failed.size})", "Buka Log Error (${rep.failed.size})"))
                             }
                         }
                         OutlinedButton(
@@ -312,10 +316,10 @@ fun LibraryScreen(
                                 showUpdateReportDialog = true
                             },
                         ) {
-                            Text("Lihat Detail")
+                            Text(tr("View Details", "Lihat Detail"))
                         }
                         TextButton(onClick = { LibraryUpdateUiState.showSummaryBanner = false }) {
-                            Text("Tutup")
+                            Text(strings.close)
                         }
                     }
                 }
@@ -358,7 +362,7 @@ fun LibraryScreen(
                     FilterChip(
                         selected = activeFilter == f,
                         onClick = { activeFilter = f },
-                        label = { Text(f.label) },
+                        label = { Text(f.localized()) },
                     )
                 }
             }
@@ -490,19 +494,19 @@ fun LibraryScreen(
 
         AlertDialog(
             onDismissRequest = { showUpdateReportDialog = false },
-            title = { Text("Hasil Update Library") },
+            title = { Text(tr("Library Update Results", "Hasil Update Library")) },
             text = {
                 Column(modifier = Modifier.width(620.dp).heightIn(min = 320.dp, max = 500.dp)) {
                     TabRow(selectedTabIndex = activeTab) {
                         Tab(
                             selected = activeTab == 0,
                             onClick = { activeTab = 0 },
-                            text = { Text("Error (${rep.failed.size})") },
+                            text = { Text(tr("Errors (${rep.failed.size})", "Error (${rep.failed.size})")) },
                         )
                         Tab(
                             selected = activeTab == 1,
                             onClick = { activeTab = 1 },
-                            text = { Text("Selesai (${rep.completed.size})") },
+                            text = { Text(tr("Completed (${rep.completed.size})", "Selesai (${rep.completed.size})")) },
                         )
                     }
                     Spacer(Modifier.height(10.dp))
@@ -573,13 +577,13 @@ fun LibraryScreen(
                                     Desktop.getDesktop().open(file)
                                     file.absolutePath
                                 }.onSuccess { path ->
-                                    logExportMsg = "Log dibuka: $path"
+                                    logExportMsg = tr("Log opened: $path", "Log dibuka: $path")
                                 }.onFailure { err ->
-                                    logExportMsg = "Gagal buka log: ${err.message}"
+                                    logExportMsg = tr("Failed to open log: ${err.message}", "Gagal buka log: ${err.message}")
                                 }
                             },
                         ) {
-                            Text("Buka File Log (.txt)")
+                            Text(tr("Open Log File (.txt)", "Buka File Log (.txt)"))
                         }
                         Button(
                             onClick = {
@@ -592,10 +596,10 @@ fun LibraryScreen(
                                 }
                             },
                         ) {
-                            Text("Coba Ulang Error (${rep.failed.size})")
+                            Text(tr("Retry Failed (${rep.failed.size})", "Coba Ulang Error (${rep.failed.size})"))
                         }
                     }
-                    TextButton(onClick = { showUpdateReportDialog = false }) { Text("Tutup") }
+                    TextButton(onClick = { showUpdateReportDialog = false }) { Text(strings.close) }
                 }
             },
         )

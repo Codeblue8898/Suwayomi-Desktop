@@ -66,6 +66,7 @@ import suwayomi.desktop.core.DesktopPreferences
 import suwayomi.desktop.core.MigrationCandidate
 import suwayomi.desktop.core.MigrationCriteria
 import suwayomi.desktop.core.SuwayomiEngine
+import suwayomi.desktop.core.tr
 import suwayomi.tachidesk.manga.model.dataclass.MangaDataClass
 import suwayomi.tachidesk.manga.model.dataclass.SourceDataClass
 import java.time.Instant
@@ -197,7 +198,7 @@ fun MigrateScreen(
                 Button(onClick = { massMigrateGroup = activeGroup }) {
                     Icon(Icons.Filled.SwapHoriz, contentDescription = null)
                     Spacer(Modifier.width(6.dp))
-                    Text("Migrasi Semua (${activeGroup.mangas.size})")
+                    Text(tr("Migrate All (${activeGroup.mangas.size})", "Migrasi Semua (${activeGroup.mangas.size})"))
                 }
             }
             Spacer(Modifier.height(12.dp))
@@ -248,7 +249,7 @@ fun MigrateScreen(
             Column {
                 Text("Migrate Library (Single & Migrate All)", style = MaterialTheme.typography.headlineSmall)
                 Text(
-                    text = "Pilih source asal untuk migrasi satu per satu atau Migrasi Semua sekaligus ala Komikku.",
+                    text = tr("Select a source to migrate one by one or use Migrate All (Komikku style).", "Pilih source asal untuk migrasi satu per satu atau Migrasi Semua sekaligus ala Komikku."),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -305,12 +306,12 @@ fun MigrateScreen(
                                 }
                                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                     OutlinedButton(onClick = { selectedGroupSourceId = grp.sourceId }) {
-                                        Text("Pilih Manga")
+                                        Text(tr("Select Manga", "Pilih Manga"))
                                     }
                                     Button(onClick = { massMigrateGroup = grp }) {
                                         Icon(Icons.Filled.SwapHoriz, contentDescription = null)
                                         Spacer(Modifier.width(4.dp))
-                                        Text("Migrasi Semua")
+                                        Text(tr("Migrate All", "Migrasi Semua"))
                                     }
                                 }
                             }
@@ -502,7 +503,7 @@ private fun MassMigrationWizard(
                 ) {
                     Icon(Icons.Filled.PlayArrow, contentDescription = null)
                     Spacer(Modifier.width(6.dp))
-                    Text("Cari & Preview (${group.mangas.size} manga)")
+                    Text(tr("Search & Preview (${group.mangas.size} manga)", "Cari & Preview (${group.mangas.size} manga)"))
                 }
             } else {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -527,7 +528,7 @@ private fun MassMigrationWizard(
                     ) {
                         Icon(Icons.Filled.SwapHoriz, contentDescription = null)
                         Spacer(Modifier.width(6.dp))
-                        Text("Migrasi Terpilih ($readyCount)")
+                        Text(tr("Migrate Selected ($readyCount)", "Migrasi Terpilih ($readyCount)"))
                     }
                 }
             }
@@ -557,22 +558,22 @@ private fun MassMigrationWizard(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.SpaceBetween,
                         ) {
-                            Text("Pilih Source Tujuan (${selectedSourceIds.size}/${availableSources.size})", style = MaterialTheme.typography.titleMedium)
+                            Text(tr("Target Sources (${selectedSourceIds.size}/${availableSources.size})", "Pilih Source Tujuan (${selectedSourceIds.size}/${availableSources.size})"), style = MaterialTheme.typography.titleMedium)
                             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                                TextButton(onClick = { selectedSourceIds = availableSources.map { it.id }.toSet() }) { Text("Semua") }
-                                TextButton(onClick = { selectedSourceIds = emptySet() }) { Text("Kosongkan") }
+                                TextButton(onClick = { selectedSourceIds = availableSources.map { it.id }.toSet() }) { Text(tr("All", "Semua")) }
+                                TextButton(onClick = { selectedSourceIds = emptySet() }) { Text(tr("Clear", "Kosongkan")) }
                             }
                         }
                         OutlinedTextField(
                             value = sourceFilter,
                             onValueChange = { sourceFilter = it },
-                            placeholder = { Text("Filter source tujuan...") },
+                            placeholder = { Text(tr("Filter target sources...", "Filter source tujuan...")) },
                             singleLine = true,
                             modifier = Modifier.fillMaxWidth(),
                         )
                         Spacer(Modifier.height(4.dp))
                         Text(
-                            text = "Gunakan panah ↑ ↓ untuk mengatur urutan prioritas source tujuan (ala Komikku).",
+                            text = tr("Use ↑ ↓ arrows to reorder target source priority (Komikku style).", "Gunakan panah ↑ ↓ untuk mengatur urutan prioritas source tujuan (ala Komikku)."),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -649,7 +650,7 @@ private fun MassMigrationWizard(
                         modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
                         verticalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
-                        Text("Kriteria Pemilihan Source Otomatis", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
+                        Text(tr("Auto-Selection Criteria", "Kriteria Pemilihan Source Otomatis"), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
                         MigrationCriteria.entries.forEach { option ->
                             val selected = criteria == option
                             Card(
@@ -685,22 +686,22 @@ private fun MassMigrationWizard(
                         }
 
                         HorizontalDivider()
-                        Text("Opsi Data yang Disalin", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
+                        Text(tr("Data to Copy", "Opsi Data yang Disalin"), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
                         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.clickable { copyChapters = !copyChapters }) {
                             Checkbox(checked = copyChapters, onCheckedChange = { copyChapters = it })
-                            Text("Salin progres chapter yang sudah dibaca")
+                            Text(tr("Copy read chapter progress", "Salin progres chapter yang sudah dibaca"))
                         }
                         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.clickable { copyCategories = !copyCategories }) {
                             Checkbox(checked = copyCategories, onCheckedChange = { copyCategories = it })
-                            Text("Salin kategori Library")
+                            Text(tr("Copy Library categories", "Salin kategori Library"))
                         }
                         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.clickable { removeOld = !removeOld }) {
                             Checkbox(checked = removeOld, onCheckedChange = { removeOld = it })
-                            Text("Hapus manga lama dari Library setelah migrasi")
+                            Text(tr("Remove old manga from Library after migration", "Hapus manga lama dari Library setelah migrasi"))
                         }
                         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.clickable { strictTitleMatch = !strictTitleMatch }) {
                             Checkbox(checked = strictTitleMatch, onCheckedChange = { strictTitleMatch = it })
-                            Text("Cocokkan judul ketat (hindari hasil tidak relevan)")
+                            Text(tr("Strict title matching (avoid unrelated results)", "Cocokkan judul ketat (hindari hasil tidak relevan)"))
                         }
                     }
                 }
@@ -773,14 +774,14 @@ private fun MassMigrationWizard(
                                         verticalAlignment = Alignment.CenterVertically,
                                         horizontalArrangement = Arrangement.SpaceBetween,
                                     ) {
-                                        Text("Tidak ditemukan kecocokan", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
+                                        Text(tr("No match found", "Tidak ditemukan kecocokan"), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
                                         OutlinedButton(
                                             enabled = !isMigrating,
                                             onClick = { manualSearchForMangaId = item.oldManga.id },
                                         ) {
                                             Icon(Icons.Filled.Search, contentDescription = null)
                                             Spacer(Modifier.width(4.dp))
-                                            Text("Cari Manual")
+                                            Text(tr("Manual Search", "Cari Manual"))
                                         }
                                     }
                                     MassItemStatus.MIGRATING -> Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {

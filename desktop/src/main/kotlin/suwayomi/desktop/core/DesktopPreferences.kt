@@ -44,10 +44,10 @@ enum class ReaderMode(val label: String) {
 }
 
 enum class LibrarySortMode(val label: String) {
-    TITLE("Judul"),
-    UNREAD("Jumlah Unread"),
-    CHAPTER_COUNT("Total Chapter"),
-    DATE_ADDED("Tanggal Ditambahkan"),
+    TITLE("Title"),
+    UNREAD("Unread Count"),
+    CHAPTER_COUNT("Total Chapters"),
+    DATE_ADDED("Date Added"),
 }
 
 enum class ReaderBackground(val label: String) {
@@ -57,11 +57,11 @@ enum class ReaderBackground(val label: String) {
 }
 
 enum class ReaderPreloadMode(val label: String, val count: Int) {
-    PAGES_3("3 Halaman", 3),
-    PAGES_5("5 Halaman", 5),
-    PAGES_10("10 Halaman", 10),
-    PAGES_20("20 Halaman", 20),
-    ALL_CHAPTER("Semua Halaman", Int.MAX_VALUE),
+    PAGES_3("3 Pages", 3),
+    PAGES_5("5 Pages", 5),
+    PAGES_10("10 Pages", 10),
+    PAGES_20("20 Pages", 20),
+    ALL_CHAPTER("All Chapter Pages", Int.MAX_VALUE),
 }
 
 object DesktopPreferences {

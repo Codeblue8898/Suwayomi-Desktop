@@ -72,6 +72,7 @@ import suwayomi.desktop.core.SuwayomiEngine
 import suwayomi.desktop.core.ThemeMode
 import suwayomi.desktop.core.commonSourceLanguages
 import suwayomi.desktop.core.stringsFor
+import suwayomi.desktop.core.tr
 import suwayomi.tachidesk.manga.impl.backup.proto.ProtoBackupImport
 import suwayomi.tachidesk.manga.model.dataclass.SourceDataClass
 import suwayomi.tachidesk.manga.model.dataclass.TrackerDataClass
@@ -286,7 +287,7 @@ private fun AppearanceSettingsPane() {
         }
     }
 
-    SettingsGroupCard("Mode Tema") {
+    SettingsGroupCard(tr("Theme Mode", "Mode Tema", "テーマモード", "Modo de tema", "Modo de tema", "테마 모드", "主题模式")) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             ThemeMode.entries.forEach { mode ->
                 FilterChip(
@@ -298,7 +299,7 @@ private fun AppearanceSettingsPane() {
         }
     }
 
-    SettingsGroupCard("Palet Warna Komikku") {
+    SettingsGroupCard(tr("Komikku Color Palette", "Palet Warna Komikku", "カラーパレット", "Paleta de colores", "Paleta de cores", "색상 팔레트", "配色方案")) {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             KomikkuThemePreset.entries.chunked(3).forEach { rowItems ->
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -345,53 +346,53 @@ private fun LibrarySettingsPane() {
 
         HorizontalDivider()
         SwitchSettingRow(
-            title = "Tampilkan Badge Unread",
-            subtitle = "Menampilkan jumlah chapter yang belum dibaca di sudut cover manga.",
+            title = tr("Show Unread Badge", "Tampilkan Badge Unread"),
+            subtitle = tr("Display unread chapter count badge on manga covers.", "Menampilkan jumlah chapter yang belum dibaca di sudut cover manga."),
             checked = DesktopPreferences.showUnreadBadge,
             onCheckedChange = { DesktopPreferences.updateShowUnreadBadge(it) },
         )
         SwitchSettingRow(
-            title = "Tampilkan Badge Downloaded",
-            subtitle = "Menampilkan jumlah chapter yang sudah diunduh di sudut cover manga.",
+            title = tr("Show Downloaded Badge", "Tampilkan Badge Downloaded"),
+            subtitle = tr("Display downloaded chapter count badge on manga covers.", "Menampilkan jumlah chapter yang sudah diunduh di sudut cover manga."),
             checked = DesktopPreferences.showDownloadBadge,
             onCheckedChange = { DesktopPreferences.updateShowDownloadBadge(it) },
         )
     }
 
-    SettingsGroupCard("Smart Update (ala Mihon / Komikku)") {
+    SettingsGroupCard(tr("Smart Update (Mihon / Komikku)", "Smart Update (ala Mihon / Komikku)")) {
         Text(
-            text = "Aktifkan filter berikut agar tombol Update Library lebih cepat dan tidak membebani source secara berlebihan.",
+            text = tr("Enable filters below to make Library Update faster and avoid overloading sources.", "Aktifkan filter berikut agar tombol Update Library lebih cepat dan tidak membebani source secara berlebihan."),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         SwitchSettingRow(
-            title = "Lewati manga berstatus Completed",
-            subtitle = "Tidak mengecek ulang manga yang statusnya sudah tamat (Completed).",
+            title = tr("Skip Completed manga", "Lewati manga berstatus Completed"),
+            subtitle = tr("Do not check manga marked as Completed.", "Tidak mengecek ulang manga yang statusnya sudah tamat (Completed)."),
             checked = DesktopPreferences.smartUpdateSkipCompleted,
             onCheckedChange = { DesktopPreferences.updateSmartUpdateSkipCompleted(it) },
         )
         SwitchSettingRow(
-            title = "Lewati manga yang masih punya chapter Unread",
-            subtitle = "Hanya perbarui manga yang semua chapternya sudah selesai Anda baca.",
+            title = tr("Skip manga with Unread chapters", "Lewati manga yang masih punya chapter Unread"),
+            subtitle = tr("Only update manga where all chapters have been read.", "Hanya perbarui manga yang semua chapternya sudah selesai Anda baca."),
             checked = DesktopPreferences.smartUpdateSkipUnread,
             onCheckedChange = { DesktopPreferences.updateSmartUpdateSkipUnread(it) },
         )
         SwitchSettingRow(
-            title = "Lewati manga yang belum mulai dibaca",
-            subtitle = "Tidak mengecek ulang manga yang sama sekali belum pernah dibaca.",
+            title = tr("Skip Not Started manga", "Lewati manga yang belum mulai dibaca"),
+            subtitle = tr("Do not check manga that have never been started.", "Tidak mengecek ulang manga yang sama sekali belum pernah dibaca."),
             checked = DesktopPreferences.smartUpdateSkipNotStarted,
             onCheckedChange = { DesktopPreferences.updateSmartUpdateSkipNotStarted(it) },
         )
     }
 
     SettingsGroupCard("Global Library Update (Suwayomi Core)") {
-        Text("Interval Auto-Update: ${if (updateInterval <= 0.0) "Nonaktif" else "${updateInterval.toInt()} jam"}")
+        Text(tr("Auto-Update Interval: ${if (updateInterval <= 0.0) "Disabled" else "${updateInterval.toInt()} hours"}", "Interval Auto-Update: ${if (updateInterval <= 0.0) "Nonaktif" else "${updateInterval.toInt()} jam"}"))
         Slider(
             value = updateInterval.toFloat().coerceIn(0f, 72f),
             onValueChange = { serverConfig.globalUpdateInterval.value = it.toInt().toDouble() },
             valueRange = 0f..72f,
         )
-        Text("Maksimal Source Paralel: $maxParallel")
+        Text(tr("Max Parallel Sources: $maxParallel", "Maksimal Source Paralel: $maxParallel"))
         Slider(
             value = maxParallel.toFloat().coerceIn(1f, 20f),
             onValueChange = { serverConfig.maxSourcesInParallel.value = it.toInt().coerceAtLeast(1) },
@@ -402,7 +403,7 @@ private fun LibrarySettingsPane() {
 
 @Composable
 private fun ReaderSettingsPane() {
-    SettingsGroupCard("Mode Membaca Default") {
+    SettingsGroupCard(tr("Default Reading Mode", "Mode Membaca Default")) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             ReaderMode.entries.forEach { mode ->
                 FilterChip(
@@ -414,8 +415,8 @@ private fun ReaderSettingsPane() {
         }
     }
 
-    SettingsGroupCard("Tampilan Reader") {
-        Text("Warna Background", style = MaterialTheme.typography.labelLarge)
+    SettingsGroupCard(tr("Reader Display & Behavior", "Tampilan Reader")) {
+        Text(tr("Background Color", "Warna Background"), style = MaterialTheme.typography.labelLarge)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             ReaderBackground.entries.forEach { bg ->
                 FilterChip(
@@ -427,7 +428,7 @@ private fun ReaderSettingsPane() {
         }
 
         Spacer(Modifier.height(4.dp))
-        Text("Lebar Halaman Webtoon: ${DesktopPreferences.readerWidthPercent}% layar")
+        Text(tr("Webtoon Page Width: ${DesktopPreferences.readerWidthPercent}% of screen", "Lebar Halaman Webtoon: ${DesktopPreferences.readerWidthPercent}% layar"))
         Slider(
             value = DesktopPreferences.readerWidthPercent.toFloat(),
             onValueChange = { DesktopPreferences.updateReaderWidthPercent(it.toInt()) },
@@ -435,44 +436,44 @@ private fun ReaderSettingsPane() {
         )
 
         SwitchSettingRow(
-            title = "Webtoon Tanpa Celah (Seamless)",
-            subtitle = "Menyambung gambar antar halaman tanpa celah/jarak sama sekali saat mode Webtoon.",
+            title = tr("Gapless Webtoon (Seamless)", "Webtoon Tanpa Celah (Seamless)"),
+            subtitle = tr("Stitch consecutive pages seamlessly with 0dp spacing in Webtoon mode.", "Menyambung gambar antar halaman tanpa celah/jarak sama sekali saat mode Webtoon."),
             checked = DesktopPreferences.readerSeamlessWebtoon,
             onCheckedChange = { DesktopPreferences.updateReaderSeamlessWebtoon(it) },
         )
 
         SwitchSettingRow(
-            title = "Crop Borders (Potong Pinggiran)",
-            subtitle = "Otomatis memotong pinggiran putih atau hitam berlebih pada halaman manga/manhwa.",
+            title = tr("Crop Borders", "Crop Borders (Potong Pinggiran)"),
+            subtitle = tr("Automatically trim excess white or black margins on manga/manhwa pages.", "Otomatis memotong pinggiran putih atau hitam berlebih pada halaman manga/manhwa."),
             checked = DesktopPreferences.readerCropBorders,
             onCheckedChange = { DesktopPreferences.updateReaderCropBorders(it) },
         )
 
         SwitchSettingRow(
-            title = "Geser Halaman Ganda (+1 Cover)",
-            subtitle = "Menampilkan halaman 1 sendiri sebagai cover agar pasangan 2 halaman (spread) sejajar rapi.",
+            title = tr("Shift Double Page (+1 Cover)", "Geser Halaman Ganda (+1 Cover)"),
+            subtitle = tr("Show page 1 alone as a cover so double-page spreads align properly.", "Menampilkan halaman 1 sendiri sebagai cover agar pasangan 2 halaman (spread) sejajar rapi."),
             checked = DesktopPreferences.readerDoublePageShift,
             onCheckedChange = { DesktopPreferences.updateReaderDoublePageShift(it) },
         )
 
         SwitchSettingRow(
-            title = "Mode Incognito",
-            subtitle = "Membaca tanpa menyimpan progres halaman maupun riwayat bacaan (History).",
+            title = tr("Incognito Mode", "Mode Incognito"),
+            subtitle = tr("Read without saving chapter progress or reading history.", "Membaca tanpa menyimpan progres halaman maupun riwayat bacaan (History)."),
             checked = DesktopPreferences.incognitoMode,
             onCheckedChange = { DesktopPreferences.updateIncognitoMode(it) },
         )
 
         SwitchSettingRow(
-            title = "Tampilkan Nomor Halaman",
-            subtitle = "Menampilkan indikator halaman saat membaca.",
+            title = tr("Show Page Number", "Tampilkan Nomor Halaman"),
+            subtitle = tr("Display the current page indicator while reading.", "Menampilkan indikator halaman saat membaca."),
             checked = DesktopPreferences.readerShowPageNumber,
             onCheckedChange = { DesktopPreferences.updateReaderShowPageNumber(it) },
         )
 
         HorizontalDivider()
-        Text("Preload Halaman Chapter", style = MaterialTheme.typography.labelLarge)
+        Text(tr("Chapter Page Preload", "Preload Halaman Chapter"), style = MaterialTheme.typography.labelLarge)
         Text(
-            text = "Jumlah halaman berikutnya yang dimuat otomatis di latar belakang. Pilih 'Semua Halaman' agar seluruh chapter siap dibaca instan (memakai RAM lebih besar).",
+            text = tr("Number of upcoming pages preloaded in the background. Choose 'All Chapter Pages' for instant scrolling (uses more RAM).", "Jumlah halaman berikutnya yang dimuat otomatis di latar belakang. Pilih 'Semua Halaman' agar seluruh chapter siap dibaca instan (memakai RAM lebih besar)."),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -531,11 +532,11 @@ private fun BrowseExtensionsSettingsPane(
         runCatching { SuwayomiEngine.getSources() }.onSuccess { sources = it }
     }
 
-    SettingsGroupCard("Filter Konten") {
+    SettingsGroupCard(tr("Content & Language Filters", "Filter Konten")) {
         val strings = stringsFor(DesktopPreferences.appLanguage)
         SwitchSettingRow(
-            title = "Tampilkan Source & Extension NSFW (18+)",
-            subtitle = "Menampilkan atau menyembunyikan source bertanda 18+ di tab Browse & Extensions.",
+            title = tr("Show NSFW (18+) Sources & Extensions", "Tampilkan Source & Extension NSFW (18+)"),
+            subtitle = tr("Show or hide 18+ sources in Browse & Extensions.", "Menampilkan atau menyembunyikan source bertanda 18+ di tab Browse & Extensions."),
             checked = DesktopPreferences.showNsfw,
             onCheckedChange = { DesktopPreferences.updateShowNsfw(it) },
         )
@@ -762,9 +763,9 @@ private fun TrackingSettingsPane() {
 
     LaunchedEffect(Unit) { reloadTrackers() }
 
-    SettingsGroupCard("Layanan Tracking (Sinkronisasi HP ↔ PC)") {
+    SettingsGroupCard(tr("Tracking Services (Cross-Device Sync)", "Layanan Tracking (Sinkronisasi HP ↔ PC)")) {
         Text(
-            text = "Hubungkan akun AniList, MyAnimeList, Kitsu, atau MangaUpdates agar progres baca otomatis tersinkronisasi lintas perangkat.",
+            text = tr("Connect AniList, MyAnimeList, Kitsu, or MangaUpdates to keep your reading progress synced across devices.", "Hubungkan akun AniList, MyAnimeList, Kitsu, atau MangaUpdates agar progres baca otomatis tersinkronisasi lintas perangkat."),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -930,14 +931,14 @@ private fun NetworkAdvancedSettingsPane() {
 
     SettingsGroupCard("User-Agent & Cookies") {
         Text(
-            text = "Mengubah User-Agent atau membersihkan cookies sering membantu jika ada source yang menolak koneksi default.",
+            text = tr("Changing your User-Agent or clearing cookies often helps when a source rejects default requests.", "Mengubah User-Agent atau membersihkan cookies sering membantu jika ada source yang menolak koneksi default."),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         OutlinedTextField(
             value = userAgentDraft,
             onValueChange = { userAgentDraft = it },
-            label = { Text("Custom User-Agent (kosongkan untuk default)") },
+            label = { Text(tr("Custom User-Agent (leave blank for default)", "Custom User-Agent (kosongkan untuk default)")) },
             placeholder = { Text(SuwayomiEngine.getEffectiveUserAgent()) },
             singleLine = true,
             modifier = Modifier.fillMaxWidth(),
@@ -1095,18 +1096,18 @@ private fun NetworkAdvancedSettingsPane() {
 
 @Composable
 private fun AboutSettingsPane() {
-    SettingsGroupCard("Komikku Desktop (Suwayomi Native Core)") {
-        Text("Arsitektur: 100% Native Desktop (Serverless — 0 HTTP server, 0 port localhost)", style = MaterialTheme.typography.bodyLarge)
+    SettingsGroupCard("Suwayomi Desktop (Serverless Native Core)") {
+        Text(tr("Architecture: 100% Native Desktop (Serverless — 0 HTTP servers, 0 localhost ports)", "Arsitektur: 100% Native Desktop (Serverless — 0 HTTP server, 0 port localhost)"), style = MaterialTheme.typography.bodyLarge)
         Text(
-            text = "Menggabungkan UI & seluruh pengaturan khas Komikku dengan engine pemuat ekstensi .apk Android milik Suwayomi secara langsung di dalam satu proses JVM.",
+            text = tr("Combines a Komikku-inspired Compose Desktop UI with Suwayomi-Server's Android .apk extension engine directly inside a single JVM process.", "Menggabungkan UI & seluruh pengaturan khas Komikku dengan engine pemuat ekstensi .apk Android milik Suwayomi secara langsung di dalam satu proses JVM."),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
     }
 
-    SettingsGroupCard("Bantuan, FAQ & Referensi Repository") {
+    SettingsGroupCard(tr("Help, FAQ & Repository Guides", "Bantuan, FAQ & Referensi Repository")) {
         Text(
-            text = "Buka panduan resmi untuk troubleshooting ekstensi/Cloudflare atau mencari daftar URL repository (index.min.json).",
+            text = tr("Open official guides for extension/Cloudflare troubleshooting or finding community repository URLs (index.min.json).", "Buka panduan resmi untuk troubleshooting ekstensi/Cloudflare atau mencari daftar URL repository (index.min.json)."),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -1114,12 +1115,12 @@ private fun AboutSettingsPane() {
             OutlinedButton(
                 onClick = { runCatching { Desktop.getDesktop().browse(URI("https://mihon.app/docs/faq/")) } },
             ) {
-                Text("Buka Mihon FAQ")
+                Text(tr("Open Mihon FAQ", "Buka Mihon FAQ"))
             }
             OutlinedButton(
                 onClick = { runCatching { Desktop.getDesktop().browse(URI("https://wotaku.wiki/")) } },
             ) {
-                Text("Buka Wotaku.wiki")
+                Text(tr("Open Wotaku.wiki", "Buka Wotaku.wiki"))
             }
         }
     }

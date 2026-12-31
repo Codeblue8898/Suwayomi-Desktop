@@ -37,6 +37,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import suwayomi.desktop.core.DesktopPreferences
 import suwayomi.desktop.core.SuwayomiEngine
+import suwayomi.desktop.core.tr
 import suwayomi.tachidesk.manga.model.dataclass.MangaDataClass
 import suwayomi.tachidesk.manga.model.dataclass.SourceDataClass
 
@@ -80,7 +81,7 @@ fun GlobalSearchScreen(
     }
 
     Column(modifier = Modifier.fillMaxSize().padding(20.dp)) {
-        Text("Global Search", style = MaterialTheme.typography.headlineSmall)
+        Text(tr("Global Search", "Pencarian Global", "全体検索", "Búsqueda Global", "Busca Global", "통합 검색", "全局搜索"), style = MaterialTheme.typography.headlineSmall)
         Spacer(Modifier.height(10.dp))
 
         Row(
@@ -91,13 +92,13 @@ fun GlobalSearchScreen(
             OutlinedTextField(
                 value = query,
                 onValueChange = { query = it },
-                placeholder = { Text("Cari judul manga di semua source terpasang...") },
+                placeholder = { Text(tr("Search manga title across all installed sources...", "Cari judul manga di semua source terpasang...")) },
                 leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
                 singleLine = true,
                 modifier = Modifier.weight(1f),
             )
             Button(onClick = { runGlobalSearch() }) {
-                Text("Cari Semua")
+                Text(tr("Search All", "Cari Semua", "すべて検索", "Buscar Todo", "Buscar Tudo", "전체 검색", "全部搜索"))
             }
         }
 
@@ -106,7 +107,7 @@ fun GlobalSearchScreen(
         if (activeSources.isEmpty()) {
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 Text(
-                    text = "Masukkan judul manga di atas untuk mencari sekaligus di seluruh source yang terpasang.",
+                    text = tr("Enter a manga title above to search across all installed sources simultaneously.", "Masukkan judul manga di atas untuk mencari sekaligus di seluruh source yang terpasang."),
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
@@ -139,7 +140,7 @@ fun GlobalSearchScreen(
                                 }
                             }
                         } else if (res is GlobalSourceResult.Success) {
-                            Text("Tidak ditemukan hasil.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(tr("No results found.", "Tidak ditemukan hasil."), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                         Spacer(Modifier.height(8.dp))
                         HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f))

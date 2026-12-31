@@ -140,10 +140,10 @@ data class HistoryEntry(
 )
 
 enum class MigrationCriteria(val label: String, val description: String) {
-    MOST_CHAPTERS("Chapter Terbanyak", "Pilih source dengan total chapter paling banyak"),
-    LATEST_UPDATE("Update Chapter Terbaru", "Pilih source dengan tanggal rilis chapter terakhir paling baru"),
-    HIGHEST_CHAPTER_NUMBER("Nomor Chapter Tertinggi", "Pilih source dengan angka chapter terbesar"),
-    FIRST_MATCH("Urutan Source Pertama", "Pilih source pertama yang menemukan judul yang cocok"),
+    MOST_CHAPTERS("Most Chapters", "Pick the source with the highest total chapter count"),
+    LATEST_UPDATE("Latest Update", "Pick the source with the most recent chapter upload date"),
+    HIGHEST_CHAPTER_NUMBER("Highest Chapter Number", "Pick the source with the highest chapter number"),
+    FIRST_MATCH("First Source Priority", "Pick the first source in your priority order that matches"),
 }
 
 data class MigrationCandidate(

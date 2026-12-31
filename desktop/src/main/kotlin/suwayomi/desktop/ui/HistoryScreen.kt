@@ -41,6 +41,7 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
 import suwayomi.desktop.core.HistoryEntry
 import suwayomi.desktop.core.SuwayomiEngine
+import suwayomi.desktop.core.tr
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -72,7 +73,7 @@ fun HistoryScreen(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
-            Text("History", style = MaterialTheme.typography.headlineMedium)
+            Text(tr("History", "Riwayat", "履歴", "Historial", "Histórico", "기록", "历史"), style = MaterialTheme.typography.headlineMedium)
             IconButton(onClick = { reload() }) {
                 Icon(Icons.Filled.Refresh, contentDescription = "Refresh History")
             }
@@ -90,7 +91,7 @@ fun HistoryScreen(
             history.isEmpty() -> {
                 Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                     Text(
-                        text = "Belum ada riwayat bacaan.",
+                        text = tr("No reading history yet.", "Belum ada riwayat bacaan.", "閲覧履歴はまだありません。", "Aún no hay historial de lectura.", "Ainda não há histórico de leitura.", "읽기 기록이 아직 없습니다.", "暂无阅读历史。"),
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }

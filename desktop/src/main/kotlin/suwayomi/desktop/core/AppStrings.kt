@@ -454,3 +454,22 @@ val commonSourceLanguages: List<Pair<String, String>> =
         "vi" to "Vietnamese (VI)",
         "th" to "Thai (TH)",
     )
+
+fun tr(
+    en: String,
+    id: String,
+    ja: String = en,
+    es: String = en,
+    pt: String = en,
+    ko: String = en,
+    zh: String = en,
+): String =
+    when (DesktopPreferences.appLanguage) {
+        AppLanguage.EN -> en
+        AppLanguage.ID -> id
+        AppLanguage.JA -> ja
+        AppLanguage.ES -> es
+        AppLanguage.PT -> pt
+        AppLanguage.KO -> ko
+        AppLanguage.ZH -> zh
+    }
