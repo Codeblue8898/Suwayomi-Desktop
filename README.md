@@ -2,7 +2,22 @@
 
 A **100% native, serverless desktop manga reader** for Windows that combines **[Suwayomi-Server](https://github.com/Suwayomi/Suwayomi-Server)**'s Kotlin/JVM extension engine directly in-process (0 HTTP servers, 0 localhost ports, no browser required) with a **[Komikku](https://github.com/komikku-app/komikku)**-inspired **Compose Multiplatform Desktop** UI.
 
-> **Portable & Lightweight:** Ships as a self-contained portable Windows folder with a stripped minimal JRE (~314 MB extracted / compressed portable `.zip` in Releases). Extract and run `SuwayomiDesktop.exe` — no Java installation required.
+> **Portable & Lightweight:** Ships as a self-contained portable Windows folder with a stripped minimal JRE (~314 MB extracted / ~201.5 MB compressed portable `.zip` in Releases). Extract and run `SuwayomiDesktop.exe` — no Java installation required.
+
+![Suwayomi Desktop — Library & Update Report](screenshots/suwayomi-desktop-1.png)
+
+---
+
+## ⚡ Suwayomi-Server vs. Suwayomi Desktop
+
+| Feature | Suwayomi-Server (Default) | Suwayomi Desktop (This Fork) |
+| :--- | :--- | :--- |
+| **Architecture** | Background HTTP/GraphQL server + Web UI in browser | **100% Serverless Native App** (1 JVM process, 0 HTTP servers, 0 localhost ports) |
+| **UI Style** | Web browser (`localhost:4567`) | **Komikku-inspired** native Compose Multiplatform Desktop UI |
+| **Portability** | Requires server + browser | **Portable Windows `.zip`** with stripped minimal JRE (~201.5 MB download) |
+| **Mass Migration** | Basic / client-dependent | **Komikku-style Migrate All** with source priority ordering (`↑`/`↓`) & Manual Search |
+| **Desktop Reader** | Web-based reader | Gapless Webtoon, Double Page (+1 cover shift), Crop Borders, Full-Chapter Preload, Incognito |
+| **Extension Updates** | Manual check | **Auto-check on startup** + notification banner + **Update All** |
 
 ---
 
@@ -74,6 +89,25 @@ A **100% native, serverless desktop manga reader** for Windows that combines **[
 ```
 The portable output is generated at:
 `desktop/build/compose/binaries/main/app/SuwayomiDesktop/SuwayomiDesktop.exe`
+
+---
+
+## ❓ Frequently Asked Questions (FAQ)
+
+### Is there a native Windows desktop app for Suwayomi without running a browser or local server?
+Yes. **Suwayomi Desktop** embeds Suwayomi-Server's Kotlin/JVM core directly inside a single native Compose Multiplatform Desktop application — there is no background HTTP server, no `localhost` port, and no browser tab required.
+
+### Can I import my Mihon, Komikku, or Tachiyomi backup on Windows PC?
+Yes. Export a `.tachibk` backup from Mihon or Komikku on Android, then open **Settings → Data & Backup → Import Backup (`.tachibk`)** in Suwayomi Desktop to restore your library, categories, read progress, and history.
+
+### Do I need to install Java (JDK/JRE) to run Suwayomi Desktop?
+No. The portable Windows `.zip` release bundles a stripped minimal Java 21 runtime (~80 MB), so you only need to extract the archive and run `SuwayomiDesktop.exe`.
+
+### How do I add manga sources and extensions?
+Open **Browse → Extensions** and paste any Mihon/Komikku-compatible extension repository URL (`index.min.json`). See [Wotaku.wiki](https://wotaku.wiki/) for community-maintained repositories and [Mihon FAQ](https://mihon.app/docs/faq/) for extension troubleshooting.
+
+### Can I sync my reading progress between Android (Komikku/Mihon) and Windows PC?
+Yes. Go to **Settings → Tracking** to connect **AniList**, **MyAnimeList**, **Kitsu**, or **MangaUpdates**, then link individual manga from their detail page.
 
 ---
 
